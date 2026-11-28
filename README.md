@@ -1,20 +1,20 @@
-# Subscription Churn Analysis
+# تحليل إلغاء الاشتراكات
 
-An exploratory and explanatory analysis of subscription cancellations for a subscription-based service (case study: **Meras**).
+مشروع تحليلي استكشافي وتفسيري يدرس إلغاء الاشتراكات في خدمة اشتراكات، بالتطبيق على بيانات منصة **مراس**.
 
-The project investigates how subscriber characteristics and usage patterns differ between customers who cancelled and those who remained subscribed. The objective is to identify the strongest **associations** with cancellation and quantify their magnitude—not to claim causal effects.
+يبحث المشروع في الاختلافات بين المشتركين الذين ألغوا اشتراكاتهم والذين استمروا فيها، بهدف تحديد أكثر العوامل ارتباطًا بالإلغاء وتقدير حجم هذه الارتباطات. ولا يفترض المشروع أن الارتباط الإحصائي يثبت وجود علاقة سببية.
 
-> **Project status:** Data preparation (Prepare) is complete. The project is moving into the analysis (Analyze) stage.
+> **حالة المشروع:** اكتملت مرحلة إعداد البيانات (Prepare)، ونعمل على الانتقال إلى مرحلة التحليل (Analyze).
 
-## Project objectives
+## أهداف المشروع
 
-- Understand the structure, quality, and limitations of the available dataset.
-- Compare cancelled and retained subscribers across relevant variables.
-- Identify the three factors most strongly associated with cancellation.
-- Estimate the magnitude and uncertainty of those associations.
-- Develop one evidence-based, actionable recommendation for reducing cancellations.
+- فهم بنية مجموعة البيانات وتقييم جودتها وحدودها.
+- مقارنة المشتركين الذين ألغوا اشتراكاتهم بالمشتركين المستمرين.
+- تحديد أقوى ثلاثة عوامل مرتبطة بالإلغاء.
+- تقدير حجم ارتباط كل عامل بالإلغاء ومدى عدم اليقين في هذا التقدير.
+- الوصول إلى توصية عملية واحدة تستند إلى نتائج التحليل للمساعدة في الحد من الإلغاء.
 
-## Repository structure
+## بنية المستودع
 
 ```text
 subscription-churn-analysis/
@@ -24,103 +24,105 @@ subscription-churn-analysis/
 └── README.md
 ```
 
-## Dataset overview
+## وصف مجموعة البيانات
 
-The dataset contains **2,400 subscriber records** and **12 columns**. The target variable is `ألغى الاشتراك` (subscription cancelled).
+تتكون مجموعة البيانات من **2400 سجل** و**12 عمودًا**. والمتغير المستهدف هو «ألغى الاشتراك»، الذي يوضح ما إذا كان المشترك قد ألغى اشتراكه أم لا.
 
-| Variable | Description |
+| العمود | الوصف |
 |---|---|
-| `معرف المشترك` | Subscriber identifier |
-| `تاريخ الاشتراك` | Subscription start date |
-| `الباقة` | Subscription plan |
-| `السعر الشهري` | Monthly price |
-| `دورة الفوترة` | Billing cycle |
-| `أشهر البقاء` | Recorded months of subscription |
-| `وسيلة الدفع` | Payment method |
-| `تذاكر الدعم` | Number of support tickets |
-| `متوسط الجلسات الشهرية` | Average monthly sessions |
-| `نسبة الخصم` | Discount percentage |
-| `حضر التهيئة` | Whether the subscriber attended onboarding |
-| `ألغى الاشتراك` | Whether the subscriber cancelled |
+| معرف المشترك | معرّف فريد للمشترك |
+| تاريخ الاشتراك | تاريخ بدء الاشتراك |
+| الباقة | نوع الباقة التي اشترك فيها العميل |
+| السعر الشهري | السعر الشهري للاشتراك |
+| دورة الفوترة | دورية دفع الاشتراك: شهرية أو سنوية |
+| أشهر البقاء | عدد أشهر الاشتراك المسجل في البيانات |
+| وسيلة الدفع | وسيلة دفع الاشتراك |
+| تذاكر الدعم | عدد تذاكر الدعم المسجلة للمشترك |
+| متوسط الجلسات الشهرية | متوسط عدد جلسات الاستخدام شهريًا |
+| نسبة الخصم | نسبة الخصم الممنوحة للمشترك |
+| حضر التهيئة | ما إذا كان المشترك قد حضر جلسة التهيئة |
+| ألغى الاشتراك | ما إذا كان المشترك قد ألغى اشتراكه |
 
-The dataset's provenance, collection process, precise observation date, and business definitions have not yet been provided. Findings must therefore be interpreted within these limitations.
+لم تُتح لنا حتى الآن معلومات موثقة عن مصدر البيانات، وآلية جمعها، وتاريخ استخراجها، والتعريفات التجارية الدقيقة لبعض المتغيرات. لذلك ينبغي تفسير النتائج في ضوء هذه القيود.
 
-## Work completed: Prepare
+## ما أُنجز: مرحلة إعداد البيانات (Prepare)
 
-The preparation notebook documents the checks completed so far:
+يوثق دفتر Jupyter الخاص بهذه المرحلة الفحوص التي أُجريت حتى الآن:
 
-- Loaded the dataset and converted the subscription date to a date-time type.
-- Inspected the dataset dimensions, column types, and missing values.
-- Checked subscriber identifiers for duplicates and sequence gaps.
-- Reviewed categorical values for unexpected labels and whitespace.
-- Examined numerical distributions and summary statistics.
-- Investigated relationships between selected fields to identify redundancy and potential modeling issues.
-- Documented data-quality concerns that may affect later interpretation.
+- تحميل البيانات وتحويل تاريخ الاشتراك إلى نوع تاريخي مناسب.
+- فحص أبعاد مجموعة البيانات وأسماء الأعمدة وأنواعها والقيم المفقودة.
+- التحقق من تكرار معرّفات المشتركين وتسلسلها.
+- مراجعة القيم التصنيفية بحثًا عن قيم غير متوقعة أو مسافات زائدة.
+- فحص توزيعات المتغيرات الرقمية وإحصاءاتها الوصفية.
+- دراسة العلاقات بين بعض الأعمدة للكشف عن التكرار أو المشكلات المحتملة في النمذجة.
+- توثيق ملاحظات جودة البيانات التي قد تؤثر في تفسير النتائج لاحقًا.
 
-### Initial data-quality results
+### النتائج الأولية لفحص جودة البيانات
 
-- **2,400 records** and **12 columns**.
-- No missing values were detected in the inspected columns.
-- No duplicate subscriber identifiers were found.
-- The cancellation target is imbalanced:
+- تضم البيانات **2400 سجل** و**12 عمودًا**.
+- لم تُكتشف قيم مفقودة في الأعمدة المفحوصة.
+- لم يُعثر على معرّفات مشتركين مكررة.
+- توجد حالة عدم توازن واضحة في المتغير المستهدف:
 
-| Subscription status | Subscribers | Share |
+| حالة الاشتراك | عدد المشتركين | النسبة |
 |---|---:|---:|
-| Retained (`لا`) | 2,177 | 90.71% |
-| Cancelled (`نعم`) | 223 | 9.29% |
+| مستمرون (`لا`) | 2177 | 90.71% |
+| ملغون (`نعم`) | 223 | 9.29% |
 
-A classifier that predicts “retained” for every subscriber would achieve approximately **90.71% accuracy** while failing to identify any cancellations. Accuracy alone will therefore be insufficient if predictive evaluation is undertaken.
+لو افترضنا نموذجًا يصنف جميع المشتركين على أنهم مستمرون، فستبلغ دقته نحو **90.71%**، لكنه لن يكتشف أي حالة إلغاء. لذلك لا تكفي الدقة الإجمالية (Accuracy) وحدها لتقييم النماذج إذا استخدمناها في مرحلة لاحقة.
 
-### Important observations and limitations
+### ملاحظات مهمة وحدود البيانات
 
-1. **Plan and price are redundant in this dataset.** Each subscription plan maps to exactly one monthly price. Including both in the same regression model would create perfect multicollinearity. The plan variable is intended to represent this information in the primary analysis.
-2. **Subscription tenure requires caution.** The recorded `أشهر البقاء` values appear inconsistent with subscription dates for many records if the latest subscription date is treated as the observation date. However, the actual data-extraction date and the definition of this field are unknown. This is a documented uncertainty, not proof that the values are erroneous. The planned analysis will compare results with and without this variable.
-3. **Calendar effects cannot yet be separated reliably.** The observed month-year pattern does not support a clean comparison of the same calendar months across the two years.
-4. **Association is not causation.** Differences between cancelled and retained subscribers cannot, by themselves, establish why cancellations occurred.
-5. **Support-ticket counts are not a direct measure of satisfaction.** They will be interpreted only as recorded support activity.
+1. **تطابق الباقة مع السعر:** كل باقة تقابل سعرًا شهريًا واحدًا فقط في هذه البيانات. وإدراج المتغيرين معًا في نموذج انحدار قد يؤدي إلى تعدد خطي تام. لذلك يُخطط لاستخدام الباقة لتمثيل هذه المعلومة في التحليل الأساسي.
+2. **عدد أشهر البقاء يحتاج إلى الحذر:** تبدو قيم «أشهر البقاء» غير متسقة مع تواريخ الاشتراك لعدد كبير من السجلات إذا اعتُبر أحدث تاريخ اشتراك هو تاريخ رصد البيانات. لكن تاريخ استخراج البيانات الفعلي وتعريف هذا العمود غير معروفين؛ لذا فهذا موضع عدم يقين موثق، وليس دليلًا قاطعًا على خطأ القيم. سنقارن نتائج التحليل بوجود هذا المتغير ومن دونه.
+3. **التأثيرات الزمنية:** لا تسمح بنية تواريخ الاشتراك الحالية بمقارنة الأشهر التقويمية نفسها بين السنتين على نحو يفصل أثر الشهر عن أثر السنة.
+4. **الارتباط لا يثبت السببية:** الاختلافات بين الملغين والمستمرين لا تكفي وحدها لإثبات أسباب الإلغاء.
+5. **تذاكر الدعم ليست مقياسًا مباشرًا للرضا:** سيُتعامل معها بوصفها مؤشرًا على نشاط الدعم المسجل، لا بوصفها قياسًا مؤكدًا لرضا المشترك.
 
-## Next stage: Analyze
+## المرحلة التالية: التحليل (Analyze)
 
-The next stage will examine cancellation in relation to the available subscriber variables. The planned approach includes:
+ستدرس المرحلة التالية علاقة إلغاء الاشتراك بالمتغيرات المتاحة، وفق منهج يتضمن:
 
-- Comparing cancelled and retained subscribers using appropriate descriptive statistics and visualizations.
-- Selecting statistical measures suited to the variable types and the relatively small cancellation group.
-- Estimating associations with uncertainty intervals.
-- Using an interpretable logistic regression model as the main explanatory model, subject to checks such as multicollinearity and data leakage.
-- Comparing the stability of the main findings, including analyses with and without the tenure variable.
-- Avoiding resampling methods that would alter the observed class distribution.
-- Distinguishing exploratory findings from conclusions that the data can actually support.
+- مقارنة الملغين والمستمرين باستخدام إحصاءات وصفية ورسوم مناسبة.
+- اختيار المقاييس والاختبارات الإحصائية وفق نوع المتغيرات وحجم مجموعة حالات الإلغاء.
+- تقدير الارتباطات مع فواصل لعدم اليقين.
+- استخدام الانحدار اللوجستي بوصفه النموذج التفسيري الأساسي، بعد إجراء الفحوص اللازمة، ومنها التعدد الخطي وتسرب البيانات.
+- اختبار مدى استقرار النتائج، بما في ذلك مقارنة التحليل بوجود متغير «أشهر البقاء» ومن دونه.
+- عدم استخدام أساليب إعادة موازنة تغيّر التوزيع الفعلي لفئات البيانات.
+- التمييز بين النتائج الاستكشافية والاستنتاجات التي تسمح البيانات بدعمها فعلًا.
 
-Any model evaluation will account for class imbalance and will not rely on accuracy alone. The final report is expected to present the methodology, key findings and uncertainty, limitations, one practical recommendation, and links to the analysis code.
+ستراعي أي عملية لتقييم النماذج عدم توازن الفئات، ولن تعتمد على الدقة الإجمالية وحدها. ومن المتوقع أن يتضمن التقرير النهائي المنهجية والنتائج الأساسية ومدى عدم اليقين والقيود، إلى جانب توصية عملية واحدة وروابط ملفات التحليل.
 
-## Running the notebook
+## تشغيل دفتر العمل
 
-The project uses Python and Jupyter Notebook. The preparation notebook uses **pandas**.
+يعتمد المشروع على Python وJupyter Notebook، ويستخدم دفتر إعداد البيانات مكتبة **pandas**.
 
-1. Clone or download this repository.
-2. Open the project in Jupyter.
-3. Install pandas if it is not already available:
+1. نزّل المستودع أو استنسخه إلى جهازك.
+2. افتح مجلد المشروع في Jupyter Notebook.
+3. ثبّت مكتبة pandas إذا لم تكن مثبتة:
    ```bash
    python -m pip install pandas
    ```
-4. The CSV file is stored in `data/subscriptions-churn.csv`.
+4. يوجد ملف البيانات في المسار `data/subscriptions-churn.csv`.
 
-**Current path note:** The notebook's data-loading cell currently refers to `subscriptions-churn.csv` in the notebook's own directory. With the repository structure shown above, update that line to:
+**ملاحظة بشأن مسار الملف:** لا يزال سطر تحميل البيانات في الدفتر يشير إلى الملف `subscriptions-churn.csv` الموجود في مجلد الدفتر نفسه. وبما أن ملف البيانات أصبح داخل مجلد `data`، فينبغي تحديث السطر إلى:
 
 ```python
 df = pd.read_csv("data/subscriptions-churn.csv")
 ```
 
-Then run the notebook cells in order.
+ثم تشغيل خلايا الدفتر بالترتيب.
 
-## Tools
+## الأدوات المستخدمة حاليًا
 
 - Python
 - Jupyter Notebook
 - pandas
 
-Additional libraries and tools may be introduced in later stages when the analysis requires them.
+قد تُضاف مكتبات وأدوات أخرى في المراحل اللاحقة وفق الحاجة التحليلية.
 
-## Scope
+## نطاق المشروع وحالته
 
-This is an ongoing learning and portfolio project. The current repository documents the data-preparation stage; no final ranking of cancellation factors or business recommendation has been established yet.
+هذا مشروع تعلّم وتطبيق عملي قيد التطوير، ويعكس المستودع حاليًا ما أُنجز في مرحلة إعداد البيانات. لم تُحدّد بعد العوامل الثلاثة الأقوى ارتباطًا بالإلغاء، ولم تصدر توصية نهائية؛ إذ ستُبنى هذه النتائج على التحليل اللاحق لا على الافتراضات المسبقة.
+
+النسخة الحالية من ملفات المشروع باللغة العربية. وسيُعمل لاحقًا على إعداد نسخ إنجليزية مستقلة من التوثيق وملف البيانات وملفات الكود.
