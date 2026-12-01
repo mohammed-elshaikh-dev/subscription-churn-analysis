@@ -14,7 +14,7 @@
 | 2 | Prepare – إعداد البيانات | `01_data_preparation.ipynb` |
 | 3 | Process – معالجة البيانات | `02_data_processing.ipynb` |
 | 4 | Analyze – التحليل | `03_data_analysis.ipynb` |
-| 5 | Share – مشاركة النتائج | `reports/subscription-churn-analysis-report.pdf_3.pdf` |
+| 5 | Share – مشاركة النتائج | `reports/subscription-churn-analysis-report.pdf` |
 | 6 | Act – الإجراء | توصية عملية قابلة للاختبار ضمن التقرير |
 
 ## سؤال العمل
@@ -39,7 +39,7 @@ subscription-churn-analysis/
 │   ├── subscriptions-churn.csv
 │   └── subscriptions_churn_processed.csv
 ├── reports/
-│   └── subscription-churn-analysis-report.pdf_3.pdf
+│   └── subscription-churn-analysis-report.pdf
 ├── requirements.txt
 └── README.md
 ```
@@ -82,4 +82,4 @@ subscription-churn-analysis/
 
 ## التقرير النهائي
 
-أُرفق التقرير النهائي بصيغة PDF داخل مجلد `reports/`. [عرض التقرير النهائي](reports/subscription-churn-analysis-report.pdf_3.pdf). ويتضمن التقرير المنهجية والنتائج الإحصائية وفواصل الثقة والقيود والتوصية العملية.
+أُرفق التقرير النهائي بصيغة PDF داخل مجلد `reports/`. [عرض التقرير النهائي](reports/subscription-churn-analysis-report.pdf). ويتضمن التقرير المنهجية والنتائج الإحصائية وفواصل الثقة والقيود والتوصية العملية.
