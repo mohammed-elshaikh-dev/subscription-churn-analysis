@@ -14,7 +14,7 @@
 | 2 | Prepare – إعداد البيانات | `01_data_preparation.ipynb` |
 | 3 | Process – معالجة البيانات | `02_data_processing.ipynb` |
 | 4 | Analyze – التحليل | `03_data_analysis.ipynb` |
-| 5 | Share – مشاركة النتائج | التقرير النهائي (يُضاف عند إرفاق نسخة PDF النهائية) |
+| 5 | Share – مشاركة النتائج | `reports/subscription-churn-analysis-report.pdf_3.pdf` |
 | 6 | Act – الإجراء | توصية عملية قابلة للاختبار ضمن التقرير |
 
 ## سؤال العمل
@@ -38,6 +38,8 @@ subscription-churn-analysis/
 ├── data/
 │   ├── subscriptions-churn.csv
 │   └── subscriptions_churn_processed.csv
+├── reports/
+│   └── subscription-churn-analysis-report.pdf_3.pdf
 ├── requirements.txt
 └── README.md
 ```
@@ -78,6 +80,6 @@ subscription-churn-analysis/
 
 التوصية المقترحة هي إجراء تجربة محدودة لتحسين برنامج التهيئة ومقارنة نتائج الاحتفاظ بين مجموعة تتلقى البرنامج المحسّن ومجموعة مقارنة مناسبة. هذه تجربة مستقبلية مقترحة، وليست استنتاجًا سببيًا من البيانات الحالية.
 
-## ملاحظة حول التقرير
+## التقرير النهائي
 
-يتضمن هذا المستودع الدفاتر والبيانات اللازمة لإعادة التحليل. لم يُرفق ملف PDF للتقرير النهائي في هذه الدفعة؛ لذلك لم يُنشأ رابط وهمي له أو يُدرج ملف غير متاح.
+أُرفق التقرير النهائي بصيغة PDF داخل مجلد `reports/`. [عرض التقرير النهائي](reports/subscription-churn-analysis-report.pdf_3.pdf). ويتضمن التقرير المنهجية والنتائج الإحصائية وفواصل الثقة والقيود والتوصية العملية.
