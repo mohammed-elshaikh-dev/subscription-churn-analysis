@@ -18,7 +18,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13.5"
+          # Use the latest available patch in the recorded Python 3.13 series.
+          python-version: "3.13"
           cache: pip
       - name: Install dependencies
         run: |
