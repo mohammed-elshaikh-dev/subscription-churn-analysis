@@ -4,8 +4,15 @@ A bilingual project repository. Language-specific documentation is separated int
 
 ## Choose a language
 
-- **[English](English/README.md)** — four Jupyter notebooks, analytical report, data dictionary, and project overview.
-- **[العربية](Arabic/README.md)** — project overview, data dictionary, and the four Jupyter notebooks.
+- **[English](English/README.md)** — English notebooks, data dictionary, and analytical report.
+- **[العربية](Arabic/README.md)** — الدفاتر العربية، وقاموس البيانات، والتقرير التحليلي العربي.
+
+## Analytical reports
+
+- [English report — Markdown](English/reports/subscription-churn-analysis-report.md)
+- [التقرير العربي — Markdown](Arabic/reports/subscription-churn-analysis-report.md)
+
+Both reports present the same analysis, results, limitations, and recommendations in their respective languages.
 
 ## Shared resources
 
