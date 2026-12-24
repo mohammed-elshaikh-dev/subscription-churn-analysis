@@ -11,7 +11,7 @@
 - [دفتر Process](02_data_processing.ipynb)
 - [دفتر Analyze](03_data_analysis.ipynb)
 - [قاموس البيانات](DATA_DICTIONARY.md)
-- [التقرير التحليلي المحدث (Markdown)](reports/subscription-churn-analysis-report.md)
+- [التقرير التحليلي المحدث (Markdown)](../English/reports/subscription-churn-analysis-report.md)
 
 ## مراحل المشروع
 
@@ -32,28 +32,15 @@
 
 ## البيانات
 
-تحتوي البيانات الأصلية على 2400 سجل و12 عمودًا. عدد حالات الإلغاء 223 (9.29%)، مقابل 2177 حالة استمرار (90.71%). توجد نسخة البيانات الخام في `data/subscriptions-churn.csv`، وينشئ دفتر المعالجة النسخة `data/subscriptions_churn_processed.csv`.
+تحتوي البيانات الأصلية على 2400 سجل و12 عمودًا. عدد حالات الإلغاء 223 (9.29%)، مقابل 2177 حالة استمرار (90.71%). توجد نسخة البيانات الخام في `../data/subscriptions-churn.csv`، وينشئ دفتر المعالجة النسخة `../data/subscriptions_churn_processed.csv`.
 
 لا تتوفر معلومات موثقة بالكامل عن مصدر البيانات وآلية جمعها وتاريخ استخراجها وتعريفات بعض المتغيرات. كما أن توقيت قياس بعض المتغيرات غير معلوم؛ لذلك تُفسّر النتائج بحذر ولا تُنسب إليها سببية.
 
-## بنية المستودع
+## بنية المجلدات
 
-```text
-subscription-churn-analysis/
-├── .python-version
-├── DATA_DICTIONARY.md
-├── 00_ask.ipynb
-├── 01_data_preparation.ipynb
-├── 02_data_processing.ipynb
-├── 03_data_analysis.ipynb
-├── data/
-│   ├── subscriptions-churn.csv
-│   └── subscriptions_churn_processed.csv
-├── reports/
-│   └── subscription-churn-analysis-report.md
-├── requirements.txt
-└── README.md
-```
+- الدفاتر وقاموس البيانات العربي: هذا المجلد.
+- التقرير وقاموس البيانات الإنجليزي: `../English/`.
+- ملفات البيانات المشتركة: `../data/`.
 
 ## بيئة التشغيل
 
@@ -97,4 +84,4 @@ subscription-churn-analysis/
 
 ## التقرير النهائي
 
-[عرض التقرير التحليلي المحدث](reports/subscription-churn-analysis-report.md). تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
+[عرض التقرير التحليلي المحدث](../English/reports/subscription-churn-analysis-report.md). تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
