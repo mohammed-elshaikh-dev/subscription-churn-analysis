@@ -40,6 +40,8 @@
 
 ```text
 subscription-churn-analysis/
+├── .python-version
+├── DATA_DICTIONARY.md
 ├── 00_ask.ipynb
 ├── 01_data_preparation.ipynb
 ├── 02_data_processing.ipynb
