@@ -102,7 +102,7 @@ Billing and plan estimates remain directionally stable across the three specific
 
 ## 5. Robustness and limitations
 
-The notebook's stratified bootstrap reported **500 successful, converged resamples out of 500**. An independent execution check ran the Library copy of the analysis notebook and a test reconstruction incorporating the added sensitivity-model cells without execution errors; all three logistic models converged. The reconstruction was not a direct download-and-execute of the exact GitHub notebook file.
+The notebook's stratified bootstrap reported **500 successful, converged resamples out of 500**. On 24 December 2026, the exact Arabic and English Prepare, Process, and Analyze notebooks from the GitHub `main` branch were downloaded to an isolated temporary directory and executed end-to-end using Python 3.14.7; all six notebooks completed without cell errors, and all three logistic-model specifications converged. This local verification is separate from GitHub Actions and used a runtime different from the repository's recorded Python 3.13.5 environment.
 
 The recorded execution environment included Python 3.13.5, pandas 2.2.3, NumPy 2.3.5, SciPy 1.17.0, statsmodels 0.14.6, and Matplotlib 3.10.8. The repository pins pandas; not all other dependency versions were pinned.
 
