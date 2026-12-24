@@ -45,3 +45,38 @@ jobs:
               raise SystemExit(f"Notebook errors: {errors}")
           print(f"Executed {sum(c.cell_type == 'code' for c in nb.cells)} code cells successfully.")
           PY
+
+      - name: Execute English Prepare notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 01_data_preparation.ipynb --output executed_01_data_preparation.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: English
+      - name: Execute English Process notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 02_data_processing.ipynb --output executed_02_data_processing.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: English
+      - name: Execute English Analyze notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 03_data_analysis.ipynb --output executed_03_data_analysis.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: English
+      - name: Verify English notebook execution
+        working-directory: English
+        run: |
+          python - <<'PY'
+          import nbformat
+          files = [
+              "executed_01_data_preparation.ipynb",
+              "executed_02_data_processing.ipynb",
+              "executed_03_data_analysis.ipynb",
+          ]
+          for filename in files:
+              nb = nbformat.read(filename, as_version=4)
+              errors = [
+                  (i, out.get("ename"), out.get("evalue"))
+                  for i, cell in enumerate(nb.cells)
+                  for out in cell.get("outputs", [])
+                  if out.output_type == "error"
+              ]
+              if errors:
+                  raise SystemExit(f"{filename} errors: {errors}")
+              print(f"{filename}: {sum(c.cell_type == 'code' for c in nb.cells)} code cells executed successfully.")
+          PY
