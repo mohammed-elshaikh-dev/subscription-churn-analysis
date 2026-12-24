@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated English-language processed dataset
+/data/subscriptions_churn_processed_en.csv
