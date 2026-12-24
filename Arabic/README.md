@@ -23,7 +23,7 @@
 | 2 | Prepare – إعداد البيانات | `01_data_preparation.ipynb` |
 | 3 | Process – معالجة البيانات | `02_data_processing.ipynb` |
 | 4 | Analyze – التحليل | `03_data_analysis.ipynb` |
-| 5 | Share – مشاركة النتائج | `reports/subscription-churn-analysis-report.pdf` |
+| 5 | Share – مشاركة النتائج | `../English/reports/subscription-churn-analysis-report.md` |
 | 6 | Act – الإجراء | توصية عملية قابلة للاختبار ضمن التقرير |
 
 ## سؤال العمل
@@ -48,15 +48,15 @@
 
 ## طريقة التشغيل
 
-شغّل الأوامر من المجلد الرئيسي للمستودع.
+شغّل الأوامر من داخل مجلد `Arabic/` حتى تعمل المسارات النسبية للبيانات بصورة صحيحة.
 
 1. أنشئ بيئة Python وثبّت المتطلبات:
 
    ```bash
-   python -m venv .venv
-   # Windows PowerShell: .venv\Scripts\Activate.ps1
-   # macOS/Linux: source .venv/bin/activate
-   python -m pip install -r requirements.txt
+   python -m venv ../.venv
+   # Windows PowerShell: ..\\.venv\\Scripts\\Activate.ps1
+   # macOS/Linux: source ../.venv/bin/activate
+   python -m pip install -r ../requirements.txt
    ```
 
 2. افتح Jupyter:
@@ -66,7 +66,7 @@
    ```
 
 3. شغّل الدفاتر بالترتيب: Ask ثم Prepare ثم Process ثم Analyze.
-4. ينشئ دفتر Process الملف المعالج داخل مجلد `data/`، ويقرأه دفتر Analyze من المسار نفسه.
+4. ينشئ دفتر Process الملف المعالج داخل مجلد `../data/`، ويقرأه دفتر Analyze من المسار نفسه.
 
 ## قرارات منهجية أساسية
 
