@@ -11,7 +11,7 @@
 - [دفتر Process](02_data_processing.ipynb)
 - [دفتر Analyze](03_data_analysis.ipynb)
 - [قاموس البيانات](DATA_DICTIONARY.md)
-- [التقرير بصيغة PDF](reports/subscription-churn-analysis-report.pdf)
+- [التقرير التحليلي المحدث (Markdown)](reports/subscription-churn-analysis-report.md)
 
 ## مراحل المشروع
 
@@ -50,7 +50,7 @@ subscription-churn-analysis/
 │   ├── subscriptions-churn.csv
 │   └── subscriptions_churn_processed.csv
 ├── reports/
-│   └── subscription-churn-analysis-report.pdf
+│   └── subscription-churn-analysis-report.md
 ├── requirements.txt
 └── README.md
 ```
@@ -97,4 +97,4 @@ subscription-churn-analysis/
 
 ## التقرير النهائي
 
-[عرض التقرير بصيغة PDF](reports/subscription-churn-analysis-report.pdf). يحتوي المستودع على نسخة PDF منشورة. بعد تشغيل التحديث الجديد في دفتر Analyze، ينبغي إعادة تصدير التقرير ومراجعة تطابق أرقامه مع جداول النماذج الثلاثة؛ لا تُعد النسخة الحالية محدثة تلقائياً بمجرد تعديل الدفتر.
+[عرض التقرير بصيغة PDF](reports/subscription-churn-analysis-report.pdf). أضيف التقرير التحليلي المحدث بصيغة Markdown داخل مجلد reports. تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
