@@ -4,7 +4,7 @@ A bilingual project repository. Language-specific documentation is separated int
 
 ## Choose a language
 
-- **[English](English/README.md)** — analytical report, data dictionary, and project overview.
+- **[English](English/README.md)** — four Jupyter notebooks, analytical report, data dictionary, and project overview.
 - **[العربية](Arabic/README.md)** — project overview, data dictionary, and the four Jupyter notebooks.
 
 ## Shared resources
