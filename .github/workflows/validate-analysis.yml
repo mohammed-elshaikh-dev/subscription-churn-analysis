@@ -1,6 +1,8 @@
-name: Validate analysis notebook
+name: Validate analysis notebooks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -15,54 +17,97 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           # Use the latest available patch in the recorded Python 3.13 series.
           python-version: "3.13"
           cache: pip
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-      - name: Execute analysis notebook
+
+      - name: Validate notebook structure and cell IDs
         run: |
-          jupyter nbconvert --to notebook --execute 03_data_analysis.ipynb --output executed_analysis.ipynb --ExecutePreprocessor.timeout=1200
+          python - <<'PY'
+          from pathlib import Path
+          import nbformat
+
+          for folder in ("Arabic", "English"):
+              for path in sorted(Path(folder).glob("*.ipynb")):
+                  notebook = nbformat.read(path, as_version=4)
+                  ids = [cell.get("id") for cell in notebook.cells]
+                  if any(not cell_id for cell_id in ids):
+                      raise SystemExit(f"{path}: one or more cells have no ID")
+                  if len(ids) != len(set(ids)):
+                      raise SystemExit(f"{path}: duplicate cell IDs")
+                  nbformat.validate(notebook)
+                  print(f"{path}: structure and cell IDs are valid.")
+          PY
+
+      - name: Execute Arabic Prepare notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 01_data_preparation.ipynb --output executed_01_data_preparation.ipynb --ExecutePreprocessor.timeout=1200
         working-directory: Arabic
-      - name: Verify notebook execution
+
+      - name: Execute Arabic Process notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 02_data_processing.ipynb --output executed_02_data_processing.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: Arabic
+
+      - name: Execute Arabic Analyze notebook
+        run: |
+          jupyter nbconvert --to notebook --execute 03_data_analysis.ipynb --output executed_03_data_analysis.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: Arabic
+
+      - name: Verify Arabic notebook execution
         working-directory: Arabic
         run: |
           python - <<'PY'
           import nbformat
-          nb = nbformat.read("executed_analysis.ipynb", as_version=4)
-          errors = [
-              (i, out.get("ename"), out.get("evalue"))
-              for i, cell in enumerate(nb.cells)
-              for out in cell.get("outputs", [])
-              if out.output_type == "error"
+
+          files = [
+              "executed_01_data_preparation.ipynb",
+              "executed_02_data_processing.ipynb",
+              "executed_03_data_analysis.ipynb",
           ]
-          if errors:
-              raise SystemExit(f"Notebook errors: {errors}")
-          print(f"Executed {sum(c.cell_type == 'code' for c in nb.cells)} code cells successfully.")
+          for filename in files:
+              nb = nbformat.read(filename, as_version=4)
+              errors = [
+                  (i, out.get("ename"), out.get("evalue"))
+                  for i, cell in enumerate(nb.cells)
+                  for out in cell.get("outputs", [])
+                  if out.output_type == "error"
+              ]
+              if errors:
+                  raise SystemExit(f"{filename} errors: {errors}")
+              print(f"{filename}: {sum(c.cell_type == 'code' for c in nb.cells)} code cells executed successfully.")
           PY
 
       - name: Execute English Prepare notebook
         run: |
           jupyter nbconvert --to notebook --execute 01_data_preparation.ipynb --output executed_01_data_preparation.ipynb --ExecutePreprocessor.timeout=1200
         working-directory: English
+
       - name: Execute English Process notebook
         run: |
           jupyter nbconvert --to notebook --execute 02_data_processing.ipynb --output executed_02_data_processing.ipynb --ExecutePreprocessor.timeout=1200
         working-directory: English
+
       - name: Execute English Analyze notebook
         run: |
           jupyter nbconvert --to notebook --execute 03_data_analysis.ipynb --output executed_03_data_analysis.ipynb --ExecutePreprocessor.timeout=1200
         working-directory: English
+
       - name: Verify English notebook execution
         working-directory: English
         run: |
           python - <<'PY'
           import nbformat
+
           files = [
               "executed_01_data_preparation.ipynb",
               "executed_02_data_processing.ipynb",
