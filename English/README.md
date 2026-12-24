@@ -5,16 +5,13 @@ An explanatory analysis of subscription records, comparing subscribers who cance
 ## Language-specific materials
 
 - [English analytical report](reports/subscription-churn-analysis-report.md)
-- [Arabic analytical report](../Arabic/reports/subscription-churn-analysis-report.md)
 - [English data dictionary](DATA_DICTIONARY.md)
 - [English Ask notebook](00_ask.ipynb)
 - [English Prepare notebook](01_data_preparation.ipynb)
 - [English Process notebook](02_data_processing.ipynb)
 - [English Analyze notebook](03_data_analysis.ipynb)
-- [Arabic project notebooks and documentation](../Arabic/README.md)
-- [Arabic data dictionary](../Arabic/DATA_DICTIONARY.md)
 
-The English folder contains a complete four-stage notebook sequence (Ask, Prepare, Process, and Analyze), an English data dictionary, and the English analytical report. The Arabic folder contains the equivalent Arabic notebooks, documentation, and analytical report. Both reports present the same analysis, findings, limitations, and recommendations in their respective languages. Both workflows use the same raw source file and produce separate processed datasets so their column names and labels remain consistent.
+This folder contains the complete English four-stage notebook sequence (Ask, Prepare, Process, and Analyze), an English data dictionary, and the English analytical report. The English workflow uses the shared raw source file and produces an English processed dataset so its column names and labels remain consistent.
 
 ## Project summary
 
@@ -26,15 +23,6 @@ The analysis combines descriptive comparisons, statistical tests, effect sizes, 
 
 ```text
 subscription-churn-analysis/
-├── Arabic/
-│   ├── 00_ask.ipynb
-│   ├── 01_data_preparation.ipynb
-│   ├── 02_data_processing.ipynb
-│   ├── 03_data_analysis.ipynb
-│   ├── DATA_DICTIONARY.md
-│   ├── README.md
-│   └── reports/
-│       └── subscription-churn-analysis-report.md
 ├── English/
 │   ├── 00_ask.ipynb
 │   ├── 01_data_preparation.ipynb
@@ -68,7 +56,7 @@ python -m pip install -r ../requirements.txt
 jupyter notebook
 ```
 
-Run the English notebooks in order: Ask, Prepare, Process, then Analyze. The English Process notebook creates `../data/subscriptions_churn_processed_en.csv`, which is read by the English Analyze notebook. The Arabic workflow remains independent and uses `../data/subscriptions_churn_processed.csv`.
+Run the English notebooks in order: Ask, Prepare, Process, then Analyze. The English Process notebook creates `../data/subscriptions_churn_processed_en.csv`, which is read by the English Analyze notebook. 
 
 ## Important analytical boundaries
 
