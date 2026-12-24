@@ -12,7 +12,6 @@
 - [دفتر Analyze](03_data_analysis.ipynb)
 - [قاموس البيانات العربي](DATA_DICTIONARY.md)
 - [التقرير التحليلي العربي (Markdown)](reports/subscription-churn-analysis-report.md)
-- [التقرير التحليلي الإنجليزي (Markdown)](../English/reports/subscription-churn-analysis-report.md)
 
 ## مراحل المشروع
 
@@ -39,7 +38,6 @@
 
 ## بنية المجلدات
 
-- [النسخة الإنجليزية](../English/README.md): دفاتر Ask وPrepare وProcess وAnalyze، وقاموس البيانات، والتقرير الإنجليزي.
 - الدفاتر وقاموس البيانات والتقرير العربي: هذا المجلد.
 - ملفات البيانات المشتركة: `../data/`.
 
