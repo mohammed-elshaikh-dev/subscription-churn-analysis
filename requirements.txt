@@ -1,4 +1,9 @@
-pandas
+# Python 3.13.5 is the recorded runtime in the notebooks.
+# pandas 2.2.3 is the recorded pandas version.
+# Other dependency versions were not captured in the repository outputs;
+# they are intentionally not guessed. Re-run in a clean environment and
+# record tested versions before creating a fully pinned lock file.
+pandas==2.2.3
 numpy
 scipy
 statsmodels
