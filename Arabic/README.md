@@ -84,6 +84,4 @@
 ## التقرير النهائي
 
 - [قراءة التقرير التحليلي العربي بصيغة Markdown](reports/subscription-churn-analysis-report.md)
-- [Read the English analytical report in Markdown](../English/reports/subscription-churn-analysis-report.md)
 
-النسختان تعرضان التحليل والنتائج والقيود والتوصيات نفسها باللغتين.
