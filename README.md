@@ -97,4 +97,4 @@ subscription-churn-analysis/
 
 ## التقرير النهائي
 
-[عرض التقرير بصيغة PDF](reports/subscription-churn-analysis-report.pdf). أضيف التقرير التحليلي المحدث بصيغة Markdown داخل مجلد reports. تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
+[عرض التقرير التحليلي المحدث](reports/subscription-churn-analysis-report.md). تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
