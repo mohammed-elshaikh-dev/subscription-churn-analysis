@@ -33,6 +33,10 @@ subscription-churn-analysis/
 │   ├── DATA_DICTIONARY.md
 │   └── README.md
 ├── English/
+│   ├── 00_ask.ipynb
+│   ├── 01_data_preparation.ipynb
+│   ├── 02_data_processing.ipynb
+│   ├── 03_data_analysis.ipynb
 │   ├── DATA_DICTIONARY.md
 │   ├── README.md
 │   └── reports/
@@ -48,10 +52,10 @@ subscription-churn-analysis/
 
 ## Run the analysis
 
-The notebooks are stored in `Arabic/`. Start Jupyter from that directory so the notebooks can access the shared data folder through the relative path `../data/`.
+The English notebooks are stored in `English/`. Start Jupyter from that directory so they can access the shared raw dataset in `../data/`.
 
 ```bash
-cd Arabic
+cd English
 python -m venv ../.venv
 # Windows PowerShell:
 ..\.venv\Scripts\Activate.ps1
@@ -61,7 +65,7 @@ python -m pip install -r ../requirements.txt
 jupyter notebook
 ```
 
-Run the notebooks in order: Ask, Prepare, Process, then Analyze. The English Process notebook creates `../data/subscriptions_churn_processed_en.csv`, which is read by the English Analyze notebook. The Arabic workflow continues to use `../data/subscriptions_churn_processed.csv`.
+Run the English notebooks in order: Ask, Prepare, Process, then Analyze. The English Process notebook creates `../data/subscriptions_churn_processed_en.csv`, which is read by the English Analyze notebook. The Arabic workflow remains independent and uses `../data/subscriptions_churn_processed.csv`.
 
 ## Important analytical boundaries
 
