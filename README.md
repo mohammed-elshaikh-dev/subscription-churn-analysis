@@ -1,18 +1,12 @@
 # Subscription Churn Analysis
 
-A bilingual project repository. Language-specific documentation is separated into two folders, while datasets, environment files, and automation remain shared at the repository root.
+A project repository with separate English and Arabic documentation. Choose your preferred language below; shared datasets, environment files, and automation remain at the repository root.
 
 ## Choose a language
 
 - **[English](English/README.md)** — English notebooks, data dictionary, and analytical report.
 - **[العربية](Arabic/README.md)** — الدفاتر العربية، وقاموس البيانات، والتقرير التحليلي العربي.
 
-## Analytical reports
-
-- [English report — Markdown](English/reports/subscription-churn-analysis-report.md)
-- [التقرير العربي — Markdown](Arabic/reports/subscription-churn-analysis-report.md)
-
-Both reports present the same analysis, results, limitations, and recommendations in their respective languages.
 
 ## Shared resources
 
