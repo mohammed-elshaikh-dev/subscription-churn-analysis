@@ -28,6 +28,7 @@ jobs:
       - name: Execute analysis notebook
         run: |
           jupyter nbconvert --to notebook --execute 03_data_analysis.ipynb --output executed_analysis.ipynb --ExecutePreprocessor.timeout=1200
+        working-directory: Arabic
       - name: Verify notebook execution
         run: |
           python - <<'PY'
