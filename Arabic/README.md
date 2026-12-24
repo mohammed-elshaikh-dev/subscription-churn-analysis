@@ -56,7 +56,7 @@
 
    ```bash
    python -m venv ../.venv
-   # Windows PowerShell: ..\.venv\Scripts\Activate.ps1
+   # Windows PowerShell: ..\\.venv\\Scripts\\Activate.ps1
    # macOS/Linux: source ../.venv/bin/activate
    python -m pip install -r ../requirements.txt
    ```
@@ -86,4 +86,4 @@
 
 ## التقرير النهائي
 
-[عرض التقرير التحليلي المحدث](../English/reports/subscription-churn-analysis-report.md). تتوفر نسخة PDF مرفقة في محادثة إعداد التقرير.
+[عرض التقرير التحليلي بصيغة Markdown](../English/reports/subscription-churn-analysis-report.md). هذه هي صيغة التقرير المعتمدة والمحفوظة في المستودع.
