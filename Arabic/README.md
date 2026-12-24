@@ -10,8 +10,9 @@
 - [دفتر Prepare](01_data_preparation.ipynb)
 - [دفتر Process](02_data_processing.ipynb)
 - [دفتر Analyze](03_data_analysis.ipynb)
-- [قاموس البيانات](DATA_DICTIONARY.md)
-- [التقرير التحليلي المحدث (Markdown)](../English/reports/subscription-churn-analysis-report.md)
+- [قاموس البيانات العربي](DATA_DICTIONARY.md)
+- [التقرير التحليلي العربي (Markdown)](reports/subscription-churn-analysis-report.md)
+- [التقرير التحليلي الإنجليزي (Markdown)](../English/reports/subscription-churn-analysis-report.md)
 
 ## مراحل المشروع
 
@@ -23,7 +24,7 @@
 | 2 | Prepare – إعداد البيانات | `01_data_preparation.ipynb` |
 | 3 | Process – معالجة البيانات | `02_data_processing.ipynb` |
 | 4 | Analyze – التحليل | `03_data_analysis.ipynb` |
-| 5 | Share – مشاركة النتائج | `../English/reports/subscription-churn-analysis-report.md` |
+| 5 | Share – مشاركة النتائج | [التقرير العربي](reports/subscription-churn-analysis-report.md) |
 | 6 | Act – الإجراء | توصية عملية قابلة للاختبار ضمن التقرير |
 
 ## سؤال العمل
@@ -38,10 +39,8 @@
 
 ## بنية المجلدات
 
-- [النسخة الإنجليزية الكاملة](../English/README.md): دفاتر Ask وPrepare وProcess وAnalyze، وقاموس البيانات، والتقرير التحليلي.
-
-- الدفاتر وقاموس البيانات العربي: هذا المجلد.
-- التقرير وقاموس البيانات الإنجليزي: `../English/`.
+- [النسخة الإنجليزية](../English/README.md): دفاتر Ask وPrepare وProcess وAnalyze، وقاموس البيانات، والتقرير الإنجليزي.
+- الدفاتر وقاموس البيانات والتقرير العربي: هذا المجلد.
 - ملفات البيانات المشتركة: `../data/`.
 
 ## بيئة التشغيل
@@ -86,4 +85,7 @@
 
 ## التقرير النهائي
 
-[عرض التقرير التحليلي بصيغة Markdown](../English/reports/subscription-churn-analysis-report.md). هذه هي صيغة التقرير المعتمدة والمحفوظة في المستودع.
+- [قراءة التقرير التحليلي العربي بصيغة Markdown](reports/subscription-churn-analysis-report.md)
+- [Read the English analytical report in Markdown](../English/reports/subscription-churn-analysis-report.md)
+
+النسختان تعرضان التحليل والنتائج والقيود والتوصيات نفسها باللغتين.
